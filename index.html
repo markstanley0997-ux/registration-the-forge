@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forge Impact Academy Registration</title>
+<style>
+    * { box-sizing: border-box; margin:0; padding:0; font-family: Arial, sans-serif; }
+    body { background-color: #f4f4f4; color: #333; }
+    .container { max-width: 800px; margin: 40px auto; background: #fff; padding: 40px 30px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    h1, h2 { text-align: center; margin-bottom: 20px; }
+    h1 { color: #0074D9; }
+    form { width: 100%; }
+    .form-page { display: none; opacity: 0; transition: opacity 0.5s ease; }
+    .form-page.active { display: block; opacity: 1; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input[type="text"], input[type="email"], textarea, select { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+    textarea { resize: vertical; }
+    .checkbox-group, .radio-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .checkbox-group label, .radio-group label { font-weight: normal; }
+    .buttons { display: flex; justify-content: space-between; margin-top: 30px; }
+    button { padding: 12px 25px; border: none; border-radius: 6px; background: #0074D9; color: white; cursor: pointer; font-size: 16px; transition: background 0.3s ease; }
+    button:hover { background: #005fa3; }
+    footer { text-align: center; margin-top: 30px; font-size: 14px; color: #555; }
+    
+    /* Progress Bar */
+    .progressbar { display: flex; justify-content: space-between; counter-reset: step; margin-bottom: 30px; }
+    .progress-step { width: 100%; position: relative; text-align: center; }
+    .progress-step::before { content: counter(step); counter-increment: step; width: 30px; height: 30px; line-height: 30px; border: 2px solid #0074D9; display: block; text-align: center; margin: 0 auto 10px auto; border-radius: 50%; background-color: white; color: #0074D9; font-weight: bold; }
+    .progress-step.active::before, .progress-step.completed::before { background-color: #0074D9; color: white; border-color: #0074D9; }
+    .progress-step::after { content: ''; position: absolute; width: 100%; height: 3px; background-color: #ccc; top: 15px; left: -50%; z-index: -1; }
+    .progress-step:first-child::after { content: none; }
+    .progress-step.completed::after { background-color: #0074D9; }
+
+    @media (max-width: 600px) {
+        .buttons { flex-direction: column; gap: 15px; }
+        .progress-step::after { height: 2px; top: 14px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>FORGE IMPACT ACADEMY</h1>
+    <h2>Registration Form</h2>
+
+    <!-- Progress Bar -->
+    <div class="progressbar">
+        <div class="progress-step active">Personal Info</div>
+        <div class="progress-step">Leadership</div>
+        <div class="progress-step">Support</div>
+    </div>
+
+    <form id="registrationForm" action="https://formsubmit.co/markstanley0997@gmail.com" method="POST">
+
+        <!-- PAGE 1: Personal Information -->
+        <div class="form-page active">
+            <div class="form-group">
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="Full Name" required>
+            </div>
+            <div class="form-group">
+                <label for="location">Country / City:</label>
+                <input type="text" id="location" name="Country / City" required>
+            </div>
+            <div class="form-group">
+                <label for="organization">Organization / Church / Company:</label>
+                <input type="text" id="organization" name="Organization / Church / Company">
+            </div>
+            <div class="form-group">
+                <label for="role">Role / Position:</label>
+                <input type="text" id="role" name="Role / Position">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="Email Address" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone / WhatsApp:</label>
+                <input type="text" id="phone" name="Phone / WhatsApp" required>
+            </div>
+            <div class="buttons">
+                <div></div>
+                <button type="button" onclick="nextPage()">Next</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: Leadership Questions -->
+        <div class="form-page">
+            <div class="form-group">
+                <label for="challenge">What is your biggest leadership challenge today?</label>
+                <textarea id="challenge" name="Biggest Leadership Challenge" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>What area do you need growth in most?</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="Growth Area" value="Leadership"> Leadership</label>
+                    <label><input type="checkbox" name="Growth Area" value="Business / Entrepreneurship"> Business / Entrepreneurship</label>
+                    <label><input type="checkbox" name="Growth Area" value="Ministry / Church"> Ministry / Church</label>
+                    <label><input type="checkbox" name="Growth Area" value="Personal Development"> Personal Development</label>
+                    <label><input type="checkbox" name="Growth Area" value="Team / Organization"> Team / Organization</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="impact">What nation / community are you called to impact?</label>
+                <input type="text" id="impact" name="Nation / Community to Impact">
+            </div>
+            <div class="form-group">
+                <label for="expectation">What do you expect from this leadership gathering?</label>
+                <textarea id="expectation" name="Expectation from Gathering" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Are you open to collaboration and partnership?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Open to Collaboration" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="Open to Collaboration" value="No"> No</label>
+                </div>
+            </div>
+            <div class="buttons">
+                <button type="button" onclick="prevPage()">Back</button>
+                <button type="button" onclick="nextPage()">Next</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: Support / Needs -->
+        <div class="form-page">
+            <div class="form-group">
+                <label>Tell us how Forge Impact can support your leadership journey:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="Support Needed" value="Leadership Development"> Leadership Development</label>
+                    <label><input type="checkbox" name="Support Needed" value="Coaching & Mentoring"> Coaching & Mentoring</label>
+                    <label><input type="checkbox" name="Support Needed" value="Ministry / Church Leadership Structure"> Ministry / Church Leadership Structure</label>
+                    <label><input type="checkbox" name="Support Needed" value="Business & Entrepreneurship Guidance"> Business & Entrepreneurship Guidance</label>
+                    <label><input type="checkbox" name="Support Needed" value="Training & Certification"> Training & Certification</label>
+                    <label><input type="checkbox" name="Support Needed" value="Strategic Partnerships"> Strategic Partnerships</label>
+                    <label><input type="checkbox" name="Support Needed" value="Nation / Community Transformation"> Nation / Community Transformation</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="message">Write your need / message:</label>
+                <textarea id="message" name="Message / Need" rows="3"></textarea>
+            </div>
+            <div class="buttons">
+                <button type="button" onclick="prevPage()">Back</button>
+                <button type="submit">Submit</button>
+            </div>
+        </div>
+
+        <!-- Hidden FormSubmit redirect -->
+        <input type="hidden" name="_next" value="https://thankyoupage.com">
+        <input type="hidden" name="_captcha" value="false">
+    </form>
+
+    <footer>
+        Hosted by: Forge Impact Coaching Academy <br>
+        &copy; 2026 Forge Impact Coaching Academy
+    </footer>
+</div>
+
+<script>
+    const pages = document.querySelectorAll('.form-page');
+    const steps = document.querySelectorAll('.progress-step');
+    let currentPage = 0;
+
+    function showPage(index) {
+        pages.forEach((page, i) => page.classList.toggle('active', i === index));
+        updateProgressBar(index);
+    }
+
+    function nextPage() {
+        if (currentPage < pages.length - 1) {
+            currentPage++;
+            showPage(currentPage);
+        }
+    }
+
+    function prevPage() {
+        if (currentPage > 0) {
+            currentPage--;
+            showPage(currentPage);
+        }
+    }
+
+    function updateProgressBar(index) {
+        steps.forEach((step, i) => {
+            step.classList.toggle('active', i === index);
+            step.classList.toggle('completed', i < index);
+        });
+    }
+</script>
+</body>
+</html>
